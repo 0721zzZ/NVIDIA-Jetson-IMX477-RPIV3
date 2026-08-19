@@ -8,6 +8,12 @@ Supports the following Jetson platforms:
 
 ## Community-tested Jetson Orin Nano notes
 
+**Why this exists:** the stock JetPack 6.2.1 image for Jetson Orin Nano does
+not provide out-of-the-box IMX477 sensor-driver and device-tree support. A
+compatible third-party driver/device tree must enable the sensor first; the ISP
+file in this fork then supplies image-tuning parameters and cannot replace that
+low-level support.
+
 A community test of the public IMX477 ISP tables on Jetson Orin Nano with
 JetPack 6.2.1 / L4T R36.4.7 is documented in
 [ORIN_NANO_JP6_IMX477_ISP.md](ORIN_NANO_JP6_IMX477_ISP.md). The accompanying
@@ -143,6 +149,5 @@ FRAMERATE=30 # Framerate can go from 2 to 30 for 4032x3040 mode
 NUMBER_OF_SNAPSHOTS=20
 gst-launch-1.0 -e nvarguscamerasrc num-buffers=$NUMBER_OF_SNAPSHOTS sensor-id=$SENSOR_ID ! "video/x-raw(memory:NVMM),width=4032,height=3040,framerate=$FRAMERATE/1" ! nvjpegenc ! multifilesink location=%03d_rpi_v3_imx477_cam$SENSOR_ID.jpeg
 ```
-
 
 

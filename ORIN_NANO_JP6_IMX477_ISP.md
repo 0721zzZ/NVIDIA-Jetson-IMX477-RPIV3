@@ -1,5 +1,12 @@
 # Jetson Orin Nano + IMX477 ISP 实测记录
 
+> **为什么需要这个方案：Jetson Orin Nano 的原生 JetPack 6.2.1 镜像不提供
+> IMX477 可直接使用的传感器驱动和 device tree 支持。**
+>
+> 因此，必须先通过兼容的第三方驱动和 device tree 让 IMX477 在 Orin
+> Nano 上枚举。本项目发布的 ISP 文件解决的是 Argus 成像标定和偏色问题，
+> 不能代替底层驱动或 device tree。
+
 ## 结论
 
 RidgeRun/NVIDIA/Leopard Imaging 公开的 IMX477 ISP 标定表虽然来自
@@ -19,7 +26,10 @@ JetPack 4.5 时期，但在以下环境中已实测可被 Argus 解析和使用�
 Nano / JetPack 6 的官方支持声明。**
 
 ISP override 只调整 Argus ISP 参数，**不包含** IMX477 内核驱动、
-device tree 或 Jetson-IO overlay。摄像头必须先能够正常枚举和输出帧。
+device tree 或 Jetson-IO overlay。上游仓库的原驱动补丁面向 Jetson Nano /
+Xavier NX 和 JetPack 4.5，不是 Orin Nano / JetPack 6 驱动。在安装本 ISP 前，
+摄像头必须已经通过与 Orin Nano 及当前 L4T 匹配的驱动/device tree
+正常枚举并输出帧。
 
 ## 发布的 ISP 文件
 
@@ -132,8 +142,11 @@ The public JetPack 4.5-era IMX477 calibration tables were successfully parsed
 and exercised on a Jetson Orin Nano running JetPack 6.2.1 / L4T R36.4.7. The
 included community variant changes only the three sRGB CCM rows and was tested
 with Argus auto white balance at 1920x1080, 15 fps. It does not provide a
-kernel driver or device tree. Treat the result as module/lens/lighting-specific,
-back up any existing override, and validate with a real gray card before use.
+kernel driver or device tree. Stock JetPack 6.2.1 on Orin Nano does not provide
+out-of-the-box IMX477 sensor-driver/device-tree support, so compatible
+third-party low-level support must be installed first. Treat the ISP result as
+module/lens/lighting-specific, back up any existing override, and validate with
+a real gray card before use.
 
 ## 来源与归属
 
