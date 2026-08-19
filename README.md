@@ -6,13 +6,27 @@ Supports the following Jetson platforms:
 * Jetson Xavier NX
 * Jetson Nano
 
+## Community-tested Jetson Orin Nano notes
+
+A community test of the public IMX477 ISP tables on Jetson Orin Nano with
+JetPack 6.2.1 / L4T R36.4.7 is documented in
+[ORIN_NANO_JP6_IMX477_ISP.md](ORIN_NANO_JP6_IMX477_ISP.md). The accompanying
+ISP variant is kept separate from the original file because its CCM was tuned
+for one camera, lens and office-lighting setup.
+
+This is compatibility test evidence, not an upstream support statement. The
+ISP file does not install an IMX477 kernel driver or device tree.
+
+![Jetson Orin Nano IMX477 CCM v2 result](docs/images/orin-nano-imx477-ccm-v2.jpg)
+
 ## Repository structure
 
 In this repository you will find the following structure:
 ```
 .
 ├── li-camera-calibration-files
-│   └── camera_overrides.isp
+│   ├── camera_overrides.isp
+│   └── camera_overrides.orin-nano-jp621-imx477.isp
 ├── patches_nano
 │   ├── 4.5_nano_imx477-v0.1.0.patch
 │   └── series
@@ -26,6 +40,8 @@ where:
 * `4.5_*_imx477-v0.1.0.patch` is the patch to be applied on the JetPack 4.5 sources in order to add support for the IMX477 camera sensor in the Jetson Xavier NX and Jetson Nano.
 * `series` is a file containing the patch name in order to apply it by using the quilt tool.
 * `camera_overrides.isp` is a file which contains a set of calibration parameters for the Image Signal Processor of the HQ camera.
+* `camera_overrides.orin-nano-jp621-imx477.isp` is a community-tested Orin Nano
+  variant. Read the Orin Nano notes before installing it.
 
 ## JetPack installation instructions
 
@@ -127,8 +143,6 @@ FRAMERATE=30 # Framerate can go from 2 to 30 for 4032x3040 mode
 NUMBER_OF_SNAPSHOTS=20
 gst-launch-1.0 -e nvarguscamerasrc num-buffers=$NUMBER_OF_SNAPSHOTS sensor-id=$SENSOR_ID ! "video/x-raw(memory:NVMM),width=4032,height=3040,framerate=$FRAMERATE/1" ! nvjpegenc ! multifilesink location=%03d_rpi_v3_imx477_cam$SENSOR_ID.jpeg
 ```
-
-
 
 
 
